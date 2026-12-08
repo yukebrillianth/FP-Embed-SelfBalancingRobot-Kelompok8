@@ -6,9 +6,9 @@
 
 | Nama | NRP |
 |---|---|
-| (nama) | (NRP) |
-| (nama) | (NRP) |
-| (nama) | (NRP) |
+| Yuke Brilliant Hestiavin | 5024241016 |
+| Naufal Ahimsa Raushanfekr | 5024241018 |
+| Rozaq Nafi'ul Hafidz | 5024241072 |
 
 ![Robot](assets/render_robot.png)
 
