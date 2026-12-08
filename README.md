@@ -39,8 +39,8 @@ Tujuan project ini:
 | | **Total** | | **Rp ...** |
 
 Spesifikasi robot:
-- Lebar total sekitar 196 mm (batas 200 mm): body bawah 130 mm + roda 33 mm tiap sisi (diukur dari dinding sampai sisi luar roda), tinggi sekitar (isi) mm (batas 300 mm)
-- Chassis 3 tingkat: bawah buat motor, tengah buat PCB, atas buat baterai. Baterai sengaja ditaruh paling atas, pas di atas sumbu roda
+- Lebar total sekitar 196 mm (batas 200 mm): body bawah 130 mm + roda 33 mm tiap sisi (diukur dari dinding sampai sisi luar roda), tinggi sekitar 132 mm (batas 300 mm)
+- Chassis 3 tingkat: bawah buat motor, tengah buat PCB, atas buat baterai. Bawah ke tengah pakai spacer 30 mm, tengah ke atas pakai spacer 25 mm + 30 mm yang ditumpuk (55 mm). Baterai sengaja ditaruh paling atas, pas di atas sumbu roda
 - File desain ada di [assets/cad](assets/cad)
 
 ## 4. Arsitektur Sistem dan Wiring Diagram
