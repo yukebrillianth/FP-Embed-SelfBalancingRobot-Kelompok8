@@ -39,7 +39,7 @@ Tujuan project ini:
 | | **Total** | | **Rp ...** |
 
 Spesifikasi robot:
-- Lebar total 190 mm (batas 200 mm), tinggi sekitar (isi) mm (batas 300 mm)
+- Lebar total sekitar 196 mm (batas 200 mm): body bawah 130 mm + roda 33 mm tiap sisi (diukur dari dinding sampai sisi luar roda), tinggi sekitar (isi) mm (batas 300 mm)
 - Chassis 3 tingkat: bawah buat motor, tengah buat PCB, atas buat baterai. Baterai sengaja ditaruh paling atas, pas di atas sumbu roda
 - File desain ada di [assets/cad](assets/cad)
 
@@ -176,7 +176,7 @@ Hasil pengukuran waktu robot diam di tempat (log 10 detik):
 | Deadzone motor | Motor baru muter di PWM tertentu | Kompensasi deadband 1.5% |
 | Waktu belok robot kayak mundur dulu | Waktu mulai jalan, robot harus condong dulu, jadi rodanya mundur sedikit (sifat alami inverted pendulum) | Perintah gerak dinaikkan pelan-pelan biar mundurnya kecil |
 | MPU6050 kadang nggak kebaca waktu baru nyala | Dapet power dari buck yang telat nyala dibanding ESP32 | Init sensor dicoba ulang sampai 40 kali |
-| Robot kelebaran (awalnya 22.5 cm) | Batas lebar 20 cm | Desain chassis dirombak, motor dimundurin ke tengah, ganti roda 67 mm. Lebar jadi 19 cm |
+| Robot kelebaran (awalnya 22.5 cm) | Batas lebar 20 cm | Desain chassis dirombak, motor dimundurin ke tengah dan ganti roda 67 mm. Body bawah jadi 130 mm, lebar total sekitar 19.6 cm. Lantai baterai tetap 136 mm karena posisinya di atas roda, jadi nggak nambah lebar |
 | Tegangan baterai turun | Baterai tanpa BMS | Tegangan dipantau, motor mati otomatis di bawah 6.4 V |
 
 ## 8. Kesimpulan dan Video Demonstrasi
