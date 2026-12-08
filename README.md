@@ -34,13 +34,13 @@ Tujuan project ini:
 | 7 | Buck converter MP1584 | 1 | Rp ... |
 | 8 | Saklar KCD1, fuse 5A, push button 16 mm | 1 | Rp ... |
 | 9 | PCB bolong 7x9 cm, header, resistor 100k + 33k, kapasitor 470uF + 100nF, dioda 1N5819 | 1 set | Rp ... |
-| 10 | Spacer kuningan M3, baut, kabel | secukupnya | Rp ... |
+| 10 | Spacer kuningan M3 (30 mm, 25 mm), spacer nylon M3 10 mm, baut, kabel | secukupnya | Rp ... |
 | 11 | Chassis 3D print PLA (3 bagian, sekitar 94 g) | 1 | Rp ... |
 | | **Total** | | **Rp ...** |
 
 Spesifikasi robot:
 - Lebar total sekitar 196 mm (batas 200 mm): body bawah 130 mm + roda 33 mm tiap sisi (diukur dari dinding sampai sisi luar roda), tinggi sekitar 132 mm (batas 300 mm)
-- Chassis 3 tingkat: bawah buat motor, tengah buat PCB, atas buat baterai. Bawah ke tengah pakai spacer 30 mm, tengah ke atas pakai spacer 25 mm + 30 mm yang ditumpuk (55 mm). Baterai sengaja ditaruh paling atas, pas di atas sumbu roda
+- Chassis 3 tingkat: bawah buat motor, tengah buat PCB, atas buat baterai. Bawah ke tengah pakai spacer 30 mm, tengah ke atas pakai spacer 25 mm + 30 mm yang ditumpuk (55 mm). Perfboard dipasang di atas spacer nylon 10 mm biar solderan di bawahnya ga nyentuh deck. Baterai sengaja ditaruh paling atas, pas di atas sumbu roda
 - File desain ada di [assets/cad](assets/cad)
 
 ## 4. Arsitektur Sistem dan Wiring Diagram
