@@ -1,0 +1,5 @@
+.pio/
+.vscode/
+src/wifi_config.h
+test/*/.pio/
+.DS_Store
