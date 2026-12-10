@@ -1,16 +1,13 @@
-// FP Sistem Tertanam - Self Balancing Robot
-// ESP32-S3, MPU6050, TB6612, motor JGA25-370 620rpm + encoder, baterai 2S 18650
-// remote lewat web, buka IP robot di HP
-
 #include <Arduino.h>
-#include <Wire.h>
-#include <WiFi.h>
-#include <WebServer.h>
+#include <ArduinoOTA.h>
 #include <ESPmDNS.h>
 #include <Preferences.h>
-#include <ArduinoOTA.h>
-#include "wifi_config.h"
+#include <WebServer.h>
+#include <WiFi.h>
+#include <Wire.h>
+
 #include "web.h"
+#include "wifi_config.h"
 
 // ===== PIN =====
 // motor kiri
@@ -31,18 +28,18 @@
 #define SDA_PIN 21
 #define SCL_PIN 47
 
-#define BATERAI_PIN 1   // pembagi tegangan 100k 33k
+#define BATERAI_PIN 1  // pembagi tegangan 100k 33k
 #define TOMBOL_BOOT 0
 #define TOMBOL_START 2  // push button atas
 #define LED_PIN 48
 
 // ===== KONSTANTA =====
 #define MPU_ADDR 0x68
-#define JARI_JARI_RODA 0.0335   // roda 67mm
-#define COUNT_PER_PUTARAN 418   // hasil kalibrasi
+#define JARI_JARI_RODA 0.0335  // roda 67mm
+#define COUNT_PER_PUTARAN 418  // hasil kalibrasi
 #define FAKTOR_BATERAI 4.03
 #define BATERAI_MIN 6.4
-#define PERIODE_MS 5            // 200Hz
+#define PERIODE_MS 5  // 200Hz
 #define DT 0.005
 
 // ===== PARAMETER (bisa diubah dari web) =====
@@ -57,7 +54,7 @@ float kBelokFF = 0.25;
 float alpha = 0.98;
 float pwmMaks = 90;
 float deadband = 1.5;
-float sudutMati = 25;  // lebih dari ini = jatuh
+float sudutMati = 25;     // lebih dari ini = jatuh
 float sudutNol = -1.982;  // diset dari web
 float akselMaks = 0.6;
 float akselBelokMaks = 360;
@@ -83,7 +80,7 @@ volatile float perintahMaju = 0;
 volatile float perintahBelok = 0;
 volatile unsigned long waktuPerintah = 0;
 volatile unsigned long errorIMU = 0;
-const char *volatile pesan = "baru nyala, pencet MULAI atau tombol";
+const char* volatile pesan = "baru nyala, pencet MULAI atau tombol";
 
 float biasGyroX = 0;
 float biasGyroZ = 0;
@@ -125,7 +122,7 @@ bool tulisMPU(byte reg, byte nilai) {
 bool mulaiMPU() {
   bool ok = true;
   ok = ok && tulisMPU(0x6B, 0x01);
-  ok = ok && tulisMPU(0x1A, 3);     // DLPF 42Hz
+  ok = ok && tulisMPU(0x1A, 3);  // DLPF 42Hz
   ok = ok && tulisMPU(0x19, 0);
   ok = ok && tulisMPU(0x1B, 0x08);  // gyro 500dps
   ok = ok && tulisMPU(0x1C, 0x00);  // accel 2g
@@ -165,7 +162,7 @@ void gerakMotor(float kiri, float kanan) {
   satuMotor(1, BIN1, BIN2, kanan);
 }
 
-void matikan(const char *alasan) {
+void matikan(const char* alasan) {
   aktif = false;
   jalan = false;
   pesan = alasan;
@@ -208,7 +205,7 @@ void bacaParameter() {
 }
 
 // ===== TASK KONTROL =====
-void taskKontrol(void *param) {
+void taskKontrol(void* param) {
   TickType_t waktuBangun = xTaskGetTickCount();
 
   long countKiriLama = 0, countKananLama = 0;
@@ -251,8 +248,10 @@ void taskKontrol(void *param) {
       if (m[i] != dataLama[i]) sama = false;
       dataLama[i] = m[i];
     }
-    if (sama) samaTerus++;
-    else samaTerus = 0;
+    if (sama)
+      samaTerus++;
+    else
+      samaTerus = 0;
     if (samaTerus >= 10) {
       matikan("IMU hang, motor dimatiin dan IMU di-restart");
       digitalWrite(STBY, LOW);
@@ -288,8 +287,10 @@ void taskKontrol(void *param) {
 
     tegangan = 0.995 * tegangan + 0.005 * bacaBaterai();
     if (tegangan < BATERAI_MIN) {
-      if (mulaiLemah == 0) mulaiLemah = millis();
-      else if (millis() - mulaiLemah > 2000) matikan("baterai di bawah 6.4 V, cas dulu");
+      if (mulaiLemah == 0)
+        mulaiLemah = millis();
+      else if (millis() - mulaiLemah > 2000)
+        matikan("baterai di bawah 6.4 V, cas dulu");
     } else {
       mulaiLemah = 0;
     }
@@ -406,7 +407,7 @@ void kirimJson(String isi) {
   server.send(200, "application/json", isi);
 }
 
-bool ambilParameter(const char *nama, float &variabel) {
+bool ambilParameter(const char* nama, float& variabel) {
   if (server.hasArg(nama)) {
     variabel = server.arg(nama).toFloat();
     return true;
@@ -582,6 +583,7 @@ void setup() {
 bool wifiSiap = false;
 bool tombolLama = HIGH;
 unsigned long waktuTombol = 0;
+unsigned long waktuTekan = 0;
 unsigned long waktuLed = 0;
 unsigned long waktuPlotter = 0;
 
@@ -601,9 +603,19 @@ void loop() {
 
   // tombol start/stop
   bool tombol = digitalRead(TOMBOL_BOOT) && digitalRead(TOMBOL_START);
-  if (tombol == LOW && tombolLama == HIGH && millis() - waktuTombol > 300) {
+  if (tombol == LOW && tombolLama == HIGH) {
+    waktuTekan = millis();
+  }
+  if (tombol == HIGH && tombolLama == LOW && millis() - waktuTombol > 300) {
     waktuTombol = millis();
-    if (aktif) {
+    unsigned long lama = millis() - waktuTekan;
+    if (lama >= 1500) {
+      if (!aktif) {
+        sudutNol += sudut;
+        simpanParameter();
+        pesan = "center dari tombol";
+      }
+    } else if (aktif) {
       matikan("di-stop pakai tombol");
     } else if (tegangan >= BATERAI_MIN) {
       aktif = true;
@@ -615,20 +627,24 @@ void loop() {
   // merah mati, biru nunggu, hijau jalan
   if (millis() - waktuLed > 200) {
     waktuLed = millis();
-    if (!aktif) neopixelWrite(LED_PIN, 20, 0, 0);
-    else if (!jalan) neopixelWrite(LED_PIN, 0, 0, 20);
-    else neopixelWrite(LED_PIN, 0, 20, 0);
+    if (!aktif)
+      neopixelWrite(LED_PIN, 20, 0, 0);
+    else if (!jalan)
+      neopixelWrite(LED_PIN, 0, 0, 20);
+    else
+      neopixelWrite(LED_PIN, 0, 20, 0);
   }
 
   // serial plotter
   if (millis() - waktuPlotter >= 20) {
     waktuPlotter = millis();
-    Serial.print("sudut_raw:");
+    Serial.print(">sudut_raw:");
     Serial.print(sudutRaw);
     Serial.print(",sudut_filter:");
     Serial.print(sudut);
     Serial.print(",setpoint:");
-    Serial.println(setpoint);
+    Serial.print(setpoint);
+    Serial.print("\r\n");
   }
 
   delay(1);
