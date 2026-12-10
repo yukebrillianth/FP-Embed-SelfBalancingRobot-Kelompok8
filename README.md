@@ -150,9 +150,13 @@ Project pakai PlatformIO. Upload: `pio run -t upload`. Kalau robot udah nyambung
 
 Program utama ngirim `sudut_raw`, `sudut_filter`, sama `setpoint` ke Serial Plotter tiap 20 ms.
 
-(screenshot sudut raw vs filter: `assets/plotter_raw_vs_filter.png`)
+![Serial Plotter waktu balancing](assets/plotter_balancing.png)
 
-(screenshot respon osilasi waktu balancing: `assets/plotter_balancing.png`)
+Grafik di atas diambil waktu robot lagi balancing (sumbu Y dalam derajat, sumbu X nomor sampel, 1 sampel = 20 ms):
+- **sudut_raw** (merah) itu sudut dari accelerometer aja. Nilainya loncat-loncat sampai sekitar +44 dan -39 derajat, padahal robotnya nggak miring sejauh itu. Ini karena accelerometer ikut kebaca percepatan waktu roda ngegas dan ngerem, ditambah getaran dari motor dan rangka.
+- **sudut_filter** (hijau) itu hasil complementary filter (alpha 0.98). Lonjakan dari accelerometer hampir nggak kelihatan lagi, sudutnya tetap halus di kisaran 2 sampai 7 derajat. Ini nunjukin kenapa filter wajib dipakai, kalau PID dikasih sudut_raw langsung motornya bakal ikut loncat-loncat.
+- **setpoint** (biru) itu sudut target dari loop kecepatan. Garis hijau selalu nempel sama garis biru, artinya PID sudut bisa ngikutin target dengan baik dan robot nggak berosilasi besar.
+- Di bagian akhir grafik lonjakan merahnya hilang dan ketiga garis ketemu, itu waktu robot udah diem stabil di tempat.
 
 Hasil pengukuran waktu robot diam di tempat (log 10 detik):
 - Simpangan sudut (standar deviasi) sekitar 0.3 sampai 0.4 derajat
