@@ -586,6 +586,7 @@ unsigned long waktuTombol = 0;
 unsigned long waktuTekan = 0;
 unsigned long waktuLed = 0;
 unsigned long waktuPlotter = 0;
+unsigned long waktuKedip = 0;
 
 void loop() {
   server.handleClient();
@@ -614,6 +615,7 @@ void loop() {
         sudutNol += sudut;
         simpanParameter();
         pesan = "center dari tombol";
+        waktuKedip = millis();
       }
     } else if (aktif) {
       matikan("di-stop pakai tombol");
@@ -627,7 +629,12 @@ void loop() {
   // merah mati, biru nunggu, hijau jalan
   if (millis() - waktuLed > 200) {
     waktuLed = millis();
-    if (!aktif)
+    if (waktuKedip > 0 && millis() - waktuKedip < 1000) {
+      if ((millis() / 200) % 2 == 0)
+        neopixelWrite(LED_PIN, 0, 0, 20);
+      else
+        neopixelWrite(LED_PIN, 0, 0, 0);
+    } else if (!aktif)
       neopixelWrite(LED_PIN, 20, 0, 0);
     else if (!jalan)
       neopixelWrite(LED_PIN, 0, 0, 20);
