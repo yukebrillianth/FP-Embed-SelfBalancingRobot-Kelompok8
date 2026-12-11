@@ -174,18 +174,15 @@ Grafik di atas diambil waktu robot lagi balancing (sumbu Y dalam derajat, sumbu 
 - **setpoint** (biru) itu sudut target dari loop kecepatan. Garis hijau selalu nempel sama garis biru, artinya PID sudut bisa ngikutin target dengan baik dan robot nggak berosilasi besar.
 - Di bagian akhir grafik lonjakan merahnya hilang dan ketiga garis ketemu, itu waktu robot udah diem stabil di tempat.
 
-Hasil pengukuran waktu robot diam di tempat (log 10 detik):
-- Simpangan sudut (standar deviasi) sekitar 0.3 sampai 0.4 derajat
-- Robot geser maju mundur sekitar 1 sampai 4 cm dalam 10 detik
-- Respon belok: perintah 60 derajat/s, hasil terukur 59 sampai 60 derajat/s
+### Pengujian performa robot
 
-### Pengujian di lintasan
+Dalam uji coba mandiri, robot berhasil berdiri tanpa penyangga serta menjaga keseimbangan saat maju dan belok dengan kendali dari HP.
 
-| Percobaan | Jarak tempuh (m) | Waktu (s) | Check point | Status |
-|---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
+| Skenario uji | Hasil | Catatan uji coba mandiri |
+|---|---|---|
+| Berdiri tanpa penyangga | Berhasil menjaga keseimbangan | Selama 10 detik, standar deviasi sudut sekitar 0,3–0,4° dan robot bergeser maju-mundur sekitar 1–4 cm. |
+| Bergerak maju dengan kendali HP | Berhasil maju sambil menjaga keseimbangan | Robot sempat bergerak sedikit ke belakang saat mulai maju untuk menyesuaikan kemiringannya. |
+| Belok dengan kendali HP | Berhasil belok sambil menjaga keseimbangan | Pada perintah belok 60°/s, laju putar yang terukur sekitar 59–60°/s. |
 
 ## 7. Analisis Kendala dan Evaluasi
 
@@ -206,13 +203,8 @@ Hasil pengukuran waktu robot diam di tempat (log 10 detik):
 - Pemakaian task FreeRTOS terpisah bikin loop kontrol tetap 200 Hz walaupun WiFi jalan bareng
 - Hal yang paling ngaruh ke kestabilan: posisi baterai (titik berat), nilai kd, sama backlash gearbox
 
-Video demo: 
-
+### Video demonstrasi
 
 https://github.com/user-attachments/assets/1cbdfbbc-a1f6-4f24-86a2-480fb9a59b63
 
-
-
 https://github.com/user-attachments/assets/4b594928-c387-4c6f-8764-97a347540609
-
-
