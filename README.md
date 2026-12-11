@@ -206,4 +206,13 @@ Hasil pengukuran waktu robot diam di tempat (log 10 detik):
 - Pemakaian task FreeRTOS terpisah bikin loop kontrol tetap 200 Hz walaupun WiFi jalan bareng
 - Hal yang paling ngaruh ke kestabilan: posisi baterai (titik berat), nilai kd, sama backlash gearbox
 
-Video demo: (link video)
+Video demo: 
+
+
+https://github.com/user-attachments/assets/1cbdfbbc-a1f6-4f24-86a2-480fb9a59b63
+
+
+
+https://github.com/user-attachments/assets/4b594928-c387-4c6f-8764-97a347540609
+
+
