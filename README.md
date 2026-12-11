@@ -23,18 +23,15 @@ Tujuan project ini:
 
 ## 3. Spesifikasi Hardware dan Bill of Materials (BOM)
 
-### Bill of Materials (BOM)
-
-Harga acuan untuk satu robot diambil dari toko online Indonesia pada 11 Desember 2026. Total mengikuti jumlah pada tabel dan belum termasuk ongkir atau biaya admin.
 
 | No | Komponen | Jumlah | Harga satuan | Subtotal | Sumber harga |
 |---|---|---:|---:|---:|---|
 | 1 | ESP32-S3 (YD-ESP32-S3 N16R8) | 1 | Rp 130.000 | Rp 130.000 | [Shopee](https://shopee.co.id/Development-Board-YD-ESP32-S3-DevKitC-N16R8-DevKit-PSRAM-AIOT-AI-IOT-i.29614947.21695272223?extraParams=%7B%7D) |
 | 2 | MPU6050 (modul GY-521) | 1 | Rp 38.000 | Rp 38.000 | [Ichibot Store](https://store.ichibot.id/product/gy-521-mpu-6050-3-axis-gyroscope-accelerometer-sensor/) |
 | 3 | Modul driver motor TB6612FNG | 1 | Rp 33.050 | Rp 33.050 | [Shopee](https://shopee.co.id/TB6612FNG-Dual-DC-Motor-Driver-1A-Module-i.272713392.7539812215) |
-| 4 | Motor JGA25-370 12 V 620 rpm + encoder | 2 | Rp 129.800 | Rp 259.600 | [CNC Store Bandung](https://cncstorebandung.com/product/motor-dc-jga25-370-12v-gearbox-torsi-besar-disc-encoder-untuk-robot-otomatisasi/) (harga tampil pada halaman produk) |
-| 5 | Roda 67 mm | 2 | Rp 27.500 | Rp 55.000 | [CNC Store Bandung](https://cncstorebandung.com/product/roda-robot-smart-car-67mm-12-rim-red-rc-whell-velg-ban-karet-radial/) (stok habis) |
-| 6 | Coupling kuningan 4 mm | 2 | Rp 14.625 | Rp 29.250 | [Ichibot Store](https://store.ichibot.id/product/hub-coupling-motor-dc-dengan-roda-shaft-4mm/) (stok habis) |
+| 4 | Motor JGA25-370 12 V 620 rpm + encoder | 2 | Rp 129.800 | Rp 259.600 | [CNC Store Bandung](https://cncstorebandung.com/product/motor-dc-jga25-370-12v-gearbox-torsi-besar-disc-encoder-untuk-robot-otomatisasi/)|
+| 5 | Roda 67 mm | 2 | Rp 27.500 | Rp 55.000 | [CNC Store Bandung](https://cncstorebandung.com/product/roda-robot-smart-car-67mm-12-rim-red-rc-whell-velg-ban-karet-radial/) |
+| 6 | Coupling kuningan 4 mm | 2 | Rp 14.625 | Rp 29.250 | [Ichibot Store](https://store.ichibot.id/product/hub-coupling-motor-dc-dengan-roda-shaft-4mm/)|
 | 7 | Baterai 18650 | 2 | Rp 17.000 | Rp 34.000 | [CNC Store Bandung](https://cncstorebandung.com/product/baterai-batre-battery-18650-rill-1500-mah/) |
 | 8 | Holder baterai 18650 2 slot seri | 1 | Rp 10.000 | Rp 10.000 | [Makassar Robotika](https://makassarrobotika.com/produk-detail/PW002?produk=Holder-Baterai%2FKotak-Baterai-18650-2-Slot-Seri-Kabel) |
 | 9 | Buck converter MP1584 | 1 | Rp 7.500 | Rp 7.500 | [CNC Store Bandung](https://cncstorebandung.com/product/mp1584-small-adjustable-step-down-dc-3a-4-5-28v-to-0-8-20v-module/) |
@@ -56,7 +53,6 @@ Harga acuan untuk satu robot diambil dari toko online Indonesia pada 11 Desember
 | 25 | Cetak chassis PLA (3 bagian) | 94 g | Rp 1.000/g | Rp 94.000 | [Execute 3D](https://execute3d.com/#harga) |
 | | **Total estimasi** | | | **Rp 746.680** | |
 
-Jumlah header, spacer, baut, dan kabel dipakai sebagai perkiraan untuk satu robot. Biaya cetak chassis dihitung dari berat sekitar 94 g dengan tarif PLA standar.
 
 Spesifikasi robot:
 - Lebar total sekitar 196 mm (batas 200 mm): body bawah 130 mm + roda 33 mm tiap sisi (diukur dari dinding sampai sisi luar roda), tinggi sekitar 132 mm (batas 300 mm)
