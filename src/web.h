@@ -9,7 +9,7 @@ const char HALAMAN_WEB[] PROGMEM = R"rawliteral(
 <style>
   body { font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 10px; }
   h3 { margin-top: 25px; border-bottom: 1px solid #ccc; }
-  #status { padding: 8px; color: white; background: #a22; }
+  #status, #aStatus { padding: 8px; color: white; background: #a22; }
   button { font-size: 16px; padding: 8px 14px; }
   .besar { font-size: 20px; width: 48%; padding: 15px; }
   #tombolStop { background: #c22; color: white; border: none; }
@@ -17,6 +17,19 @@ const char HALAMAN_WEB[] PROGMEM = R"rawliteral(
   #titik { position: absolute; width: 30px; height: 30px; margin: -15px; border-radius: 50%; background: #25c; left: 50%; top: 50%; }
   canvas { width: 100%; border: 1px solid #ccc; }
   td input { width: 80px; }
+
+  /* mode analog */
+  #analog { display: none; position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: 10; background: white;
+            padding: 10px; box-sizing: border-box; flex-direction: column; touch-action: none; }
+  #analog table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  #analog td { padding: 3px 0; }
+  #analog input[type=range] { width: 100%; }
+  .area { flex: 1; display: flex; margin-top: 10px; min-height: 0; }
+  .area > div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .stik { border: 1px solid #999; position: relative; background: #f5f5f5; touch-action: none; }
+  .stik div { position: absolute; width: 50px; height: 50px; margin: -25px; border-radius: 50%; background: #25c; left: 50%; top: 50%; }
+  #stikMaju { width: 120px; flex: 1; max-height: 420px; }
+  #stikBelok { width: 90%; height: 130px; }
 </style>
 </head>
 <body>
@@ -34,11 +47,33 @@ const char HALAMAN_WEB[] PROGMEM = R"rawliteral(
 </p>
 <small>Abis pencet MULAI, berdiriin robotnya. Motor nyala kalau udah tegak 0.5 detik. Spasi = STOP</small>
 
+<p><button class="besar" style="width:98%" onclick="bukaAnalog()">Mode analog (HP)</button></p>
+
+<div id="analog">
+  <p style="margin:0; display:flex"><span id="aStatus" style="flex:1">-</span><button onclick="tutupAnalog()">Keluar</button></p>
+  <table>
+    <tr><td>Sudut</td><td><b id="aSudut">-</b> derajat</td><td>Baterai</td><td><b id="aBaterai">-</b> V</td></tr>
+    <tr><td>Kecepatan</td><td><b id="aKecepatan">-</b> m/s</td><td>PWM</td><td><b id="aPwm">-</b> %</td></tr>
+  </table>
+  <p style="margin:8px 0 0 0">
+    <button class="besar" onclick="kirim('/start')">MULAI</button>
+    <button class="besar" style="background:#c22; color:white; border:none; float:right" onclick="kirim('/stop')">STOP</button>
+  </p>
+  <table>
+    <tr><td width="35%">Kecepatan maks</td><td><input type="range" id="aVmaks" min="0.05" max="1.0" step="0.05" value="0.25"></td><td width="20%" align="right"><span id="aVmaksTeks"></span> m/s</td></tr>
+    <tr><td>Belok maks</td><td><input type="range" id="aBmaks" min="20" max="180" step="10" value="90"></td><td align="right"><span id="aBmaksTeks"></span> d/s</td></tr>
+  </table>
+  <div class="area">
+    <div>maju<div class="stik" id="stikMaju"><div></div></div>mundur</div>
+    <div>belok<div class="stik" id="stikBelok"><div></div></div><p style="width:90%; margin:0"><span>kiri</span><span style="float:right">kanan</span></p></div>
+  </div>
+</div>
+
 <h3>Remote</h3>
 <div id="pad"><div id="titik"></div></div>
 <small>Geser titik biru, atas = maju, kiri kanan = belok. Bisa juga pakai tombol panah keyboard.</small>
 <p>
-  Kecepatan maks: <input type="range" id="vmaks" min="0.05" max="0.5" step="0.05" value="0.25"> <span id="vmaksTeks"></span> m/s<br>
+  Kecepatan maks: <input type="range" id="vmaks" min="0.05" max="1.0" step="0.05" value="0.25"> <span id="vmaksTeks"></span> m/s<br>
   Belok maks: <input type="range" id="bmaks" min="20" max="180" step="10" value="90"> <span id="bmaksTeks"></span> derajat/s
 </p>
 
@@ -110,6 +145,14 @@ function updateStatus() {
     document.getElementById('kecepatan').innerHTML = s.kecepatan.toFixed(2);
     document.getElementById('pwm').innerHTML = s.pwm.toFixed(0);
     document.getElementById('baterai').innerHTML = s.baterai.toFixed(2);
+
+    // mode analog
+    document.getElementById('aStatus').innerHTML = st.innerHTML;
+    document.getElementById('aStatus').style.background = st.style.background;
+    document.getElementById('aSudut').innerHTML = s.sudut.toFixed(1);
+    document.getElementById('aKecepatan').innerHTML = s.kecepatan.toFixed(2);
+    document.getElementById('aBaterai').innerHTML = s.baterai.toFixed(2);
+    document.getElementById('aPwm').innerHTML = s.pwm.toFixed(0);
 
     riwayat.push([s.ms, s.sudut, s.setpoint]);
     while (riwayat[0][0] < s.ms - 10000) riwayat.shift();
@@ -194,12 +237,64 @@ document.onkeydown = function (e) {
 document.onkeyup = function (e) {
   if (e.key.indexOf('Arrow') == 0) { tombol[e.key] = false; updateKeyboard(); }
 };
-window.onblur = function () { tombol = {}; lepasPad(); };
+window.onblur = function () { tombol = {}; lepasPad(); lepasStik(); };
+
+// mode analog: kiri maju mundur, kanan belok
+function bukaAnalog() {
+  document.getElementById('analog').style.display = 'flex';
+  if (document.documentElement.requestFullscreen) {
+    document.documentElement.requestFullscreen().catch(function () {});
+  }
+}
+
+function tutupAnalog() {
+  lepasStik();
+  document.getElementById('analog').style.display = 'none';
+  if (document.fullscreenElement) document.exitFullscreen();
+}
+
+function buatStik(stik, vertikal) {
+  var bola = stik.firstElementChild;
+  stik.onpointerdown = function (e) { stik.setPointerCapture(e.pointerId); stik.onpointermove(e); };
+  stik.onpointermove = function (e) {
+    if (!stik.hasPointerCapture(e.pointerId)) return;
+    var kotak = stik.getBoundingClientRect();
+    if (vertikal) {
+      var p = Math.max(-1, Math.min(1, (e.clientY - kotak.top) / kotak.height * 2 - 1));
+      bola.style.top = (p + 1) * 50 + '%';
+      y = -p;
+    } else {
+      var p = Math.max(-1, Math.min(1, (e.clientX - kotak.left) / kotak.width * 2 - 1));
+      bola.style.left = (p + 1) * 50 + '%';
+      x = -p;
+    }
+  };
+  stik.onpointerup = function () {
+    bola.style.left = '50%';
+    bola.style.top = '50%';
+    if (vertikal) y = 0; else x = 0;
+  };
+  stik.onpointercancel = stik.onpointerup;
+}
+buatStik(document.getElementById('stikMaju'), true);
+buatStik(document.getElementById('stikBelok'), false);
+
+function lepasStik() {
+  document.getElementById('stikMaju').onpointerup();
+  document.getElementById('stikBelok').onpointerup();
+}
+
+document.getElementById('aVmaks').oninput = function () { document.getElementById('vmaks').value = this.value; updateSlider(); };
+document.getElementById('aBmaks').oninput = function () { document.getElementById('bmaks').value = this.value; updateSlider(); };
 
 // slider
 function updateSlider() {
   document.getElementById('vmaksTeks').innerHTML = document.getElementById('vmaks').value;
   document.getElementById('bmaksTeks').innerHTML = document.getElementById('bmaks').value;
+  document.getElementById('aVmaks').value = document.getElementById('vmaks').value;
+  document.getElementById('aBmaks').value = document.getElementById('bmaks').value;
+  document.getElementById('aVmaksTeks').innerHTML = document.getElementById('vmaks').value;
+  document.getElementById('aBmaksTeks').innerHTML = document.getElementById('bmaks').value;
 }
 document.getElementById('vmaks').oninput = updateSlider;
 document.getElementById('bmaks').oninput = updateSlider;

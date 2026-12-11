@@ -457,7 +457,7 @@ void halamanStop() {
 }
 
 void halamanGerak() {
-  perintahMaju = constrain(server.arg("maju").toFloat(), -0.5, 0.5);
+  perintahMaju = constrain(server.arg("maju").toFloat(), -1.0, 1.0);
   perintahBelok = constrain(server.arg("belok").toFloat(), -180, 180);
   waktuPerintah = millis();
   kirimJson(jsonStatus());
