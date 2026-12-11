@@ -23,20 +23,40 @@ Tujuan project ini:
 
 ## 3. Spesifikasi Hardware dan Bill of Materials (BOM)
 
-| No | Komponen | Jumlah | Harga |
-|---|---|---|---|
-| 1 | ESP32-S3 (YD-ESP32-S3 N16R8) | 1 | Rp ... |
-| 2 | MPU6050 (modul GY-521) | 1 | Rp ... |
-| 3 | Motor driver TB6612FNG | 1 | Rp ... |
-| 4 | Motor JGA25-370 12V 620 rpm + encoder | 2 | Rp ... |
-| 5 | Roda 67 mm + coupling kuningan 4 mm | 2 | Rp ... |
-| 6 | Baterai 18650 + holder 2 slot | 2 + 1 | Rp ... |
-| 7 | Buck converter MP1584 | 1 | Rp ... |
-| 8 | Saklar KCD1, fuse 5A, push button 16 mm | 1 | Rp ... |
-| 9 | PCB bolong 7x9 cm, header, resistor 100k + 33k, kapasitor 470uF + 100nF, dioda 1N5819 | 1 set | Rp ... |
-| 10 | Spacer kuningan M3 (30 mm, 25 mm), spacer nylon M3 10 mm, baut, kabel | secukupnya | Rp ... |
-| 11 | Chassis 3D print PLA (3 bagian, sekitar 94 g) | 1 | Rp ... |
-| | **Total** | | **Rp ...** |
+### Bill of Materials (BOM)
+
+Harga acuan untuk satu robot diambil dari toko online Indonesia pada 11 Desember 2026. Total mengikuti jumlah pada tabel dan belum termasuk ongkir atau biaya admin.
+
+| No | Komponen | Jumlah | Harga satuan | Subtotal | Sumber harga |
+|---|---|---:|---:|---:|---|
+| 1 | ESP32-S3 (YD-ESP32-S3 N16R8) | 1 | Rp 130.000 | Rp 130.000 | [Shopee](https://shopee.co.id/Development-Board-YD-ESP32-S3-DevKitC-N16R8-DevKit-PSRAM-AIOT-AI-IOT-i.29614947.21695272223?extraParams=%7B%7D) |
+| 2 | MPU6050 (modul GY-521) | 1 | Rp 38.000 | Rp 38.000 | [Ichibot Store](https://store.ichibot.id/product/gy-521-mpu-6050-3-axis-gyroscope-accelerometer-sensor/) |
+| 3 | Modul driver motor TB6612FNG | 1 | Rp 33.050 | Rp 33.050 | [Shopee](https://shopee.co.id/TB6612FNG-Dual-DC-Motor-Driver-1A-Module-i.272713392.7539812215) |
+| 4 | Motor JGA25-370 12 V 620 rpm + encoder | 2 | Rp 129.800 | Rp 259.600 | [CNC Store Bandung](https://cncstorebandung.com/product/motor-dc-jga25-370-12v-gearbox-torsi-besar-disc-encoder-untuk-robot-otomatisasi/) (harga tampil pada halaman produk) |
+| 5 | Roda 67 mm | 2 | Rp 27.500 | Rp 55.000 | [CNC Store Bandung](https://cncstorebandung.com/product/roda-robot-smart-car-67mm-12-rim-red-rc-whell-velg-ban-karet-radial/) (stok habis) |
+| 6 | Coupling kuningan 4 mm | 2 | Rp 14.625 | Rp 29.250 | [Ichibot Store](https://store.ichibot.id/product/hub-coupling-motor-dc-dengan-roda-shaft-4mm/) (stok habis) |
+| 7 | Baterai 18650 | 2 | Rp 17.000 | Rp 34.000 | [CNC Store Bandung](https://cncstorebandung.com/product/baterai-batre-battery-18650-rill-1500-mah/) |
+| 8 | Holder baterai 18650 2 slot seri | 1 | Rp 10.000 | Rp 10.000 | [Makassar Robotika](https://makassarrobotika.com/produk-detail/PW002?produk=Holder-Baterai%2FKotak-Baterai-18650-2-Slot-Seri-Kabel) |
+| 9 | Buck converter MP1584 | 1 | Rp 7.500 | Rp 7.500 | [CNC Store Bandung](https://cncstorebandung.com/product/mp1584-small-adjustable-step-down-dc-3a-4-5-28v-to-0-8-20v-module/) |
+| 10 | Saklar KCD1 | 1 | Rp 3.000 | Rp 3.000 | [Beetrona](https://tokobeetrona.com/produk/saklar-switch-on-off-2-pin-6a-250v-kcd1-101/) |
+| 11 | Fuse 5 A | 1 | Rp 700 | Rp 700 | [Digiware Store](https://digiwarestore.com/id/fuse/fuse-5a-besar-261004.html) |
+| 12 | Push button momentary 16 mm | 1 | Rp 2.500 | Rp 2.500 | [Ichibot Store](https://store.ichibot.id/product/push-button-r13-507-self-reset-16mm-hijau/) |
+| 13 | PCB bolong 7 × 9 cm | 1 | Rp 10.000 | Rp 10.000 | [Shopee](https://shopee.co.id/PCB-Dot-Matrix-lubang-7x9-cm-Double-Layer-Through-Hole-7x9cm-FR4-Protoboard-i.40516133.15138045652) |
+| 14 | Female header 1×40, 2,54 mm | 2 strip | Rp 1.500 | Rp 3.000 | [Jogjarobotika](https://www.jogjarobotika.com/produk/580/1x40-pin-female-header-single-row-254-mm) |
+| 15 | Resistor 100 kΩ | 1 | Rp 50 | Rp 50 | [Jogjarobotika](https://www.jogjarobotika.com/index.php/produk/499/100k-ohm-14watt-carbon-film-resistor) |
+| 16 | Resistor 33 kΩ | 1 | Rp 50 | Rp 50 | [Jogjarobotika](https://www.jogjarobotika.com/index.php/produk/491/33k-ohm-14watt-carbon-film-resistor) |
+| 17 | Kapasitor 470 µF | 1 | Rp 1.000 | Rp 1.000 | [Jogjarobotika](https://www.jogjarobotika.com/kategori/114/elco) |
+| 18 | Kapasitor 100 nF | 1 | Rp 200 | Rp 200 | [Ichibot Store](https://store.ichibot.id/product/capacitor-ceramic-kapasitor-keramik-100nf-0-1uf-100000pf-50v-104/) |
+| 19 | Dioda 1N5819 | 1 | Rp 300 | Rp 300 | [Jogjarobotika](https://www.jogjarobotika.com/produk/1422/1n5819-rectifier-diode) |
+| 20 | Spacer kuningan M3 30 mm | 8 | Rp 2.910 | Rp 23.280 | [Ichibot Store](https://store.ichibot.id/product/30mm-spacer-besi-m3-kuningan-panjang-30-6-mm/) |
+| 21 | Spacer kuningan M3 25 mm | 4 | Rp 700 | Rp 2.800 | [Shopee](https://shopee.co.id/25mm-Spacer-Besi-M3-Kuningan-Panjang-25--6-mm-i.76522437.25606468863) |
+| 22 | Spacer nylon M3 10 mm | 4 | Rp 1.200 | Rp 4.800 | [Jogjarobotika](https://jogjarobotika.com/index.php/produk/1536/spacer-nylon-m310mm) |
+| 23 | Baut M3 | 16 | Rp 100 | Rp 1.600 | [Jogjarobotika](https://www.jogjarobotika.com/produk/1803/baut-m3x6mm-flat-head) |
+| 24 | Kabel serabut AWG 22 | 1 m | Rp 3.000/m | Rp 3.000 | [CNC Store Bandung](https://cncstorebandung.com/product/kabel-serabut-awg-22-awg22-high-quality-merah-permeter/) |
+| 25 | Cetak chassis PLA (3 bagian) | 94 g | Rp 1.000/g | Rp 94.000 | [Execute 3D](https://execute3d.com/#harga) |
+| | **Total estimasi** | | | **Rp 746.680** | |
+
+Jumlah header, spacer, baut, dan kabel dipakai sebagai perkiraan untuk satu robot. Biaya cetak chassis dihitung dari berat sekitar 94 g dengan tarif PLA standar.
 
 Spesifikasi robot:
 - Lebar total sekitar 196 mm (batas 200 mm): body bawah 130 mm + roda 33 mm tiap sisi (diukur dari dinding sampai sisi luar roda), tinggi sekitar 132 mm (batas 300 mm)
